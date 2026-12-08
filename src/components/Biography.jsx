@@ -1,3 +1,7 @@
+import { FileText, ExternalLink } from "lucide-react";
+import CryoButton from "./CryoButton";
+import StatusIndicator from "./StatusIndicator";
+
 function Biography() {
   return (
     <div className="flex flex-col gap-6">
@@ -34,16 +38,24 @@ function Biography() {
                       from-cyan-400/40 to-transparent"
       />
       <div className="flex items-center gap-3">
-        <span
-          className="h-2 w-2 rounded-full bg-cyan-400
-                         shadow-[0_0_10px_#22d3ee] text-glow"
-        />
+        <StatusIndicator />
         <span
           className="text-xs uppercase tracking-wider
                          text-cyan-400"
         >
           Available for opportunities
         </span>
+        <CryoButton
+          href="resume-dec26.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="secondary"
+          className="flex items-center justify-center gap-3 w-fit"
+        >
+          <FileText size={18} />
+          View Resume
+          <ExternalLink size={14} />
+        </CryoButton>
       </div>
     </div>
   );

@@ -48,9 +48,9 @@ function Navbar() {
         });
       },
       {
-        rootMargin: "0px",
-        threshold: 0.5,
-      },
+  rootMargin: "-30% 0px -60% 0px",
+  threshold: 0,
+},
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -98,10 +98,10 @@ function Navbar() {
           <Snowflake
             size={28}
             strokeWidth={1.5}
-            className="text-cryo drop-shadow-[0_0_8px_currentColor]"
+            className="text-cryo drop-shadow-[0_0_8px_currentColor] text-glow"
           />
           <span className="font-display font-bold text-frost">
-            CRYO<span className="text-cryo">GENESIS</span>
+            CRYO<span className="text-cryo text-glow">GENESIS</span>
           </span>
         </a>
         <ul className="hidden md:flex items-center gap-8 font-body text-glacial">

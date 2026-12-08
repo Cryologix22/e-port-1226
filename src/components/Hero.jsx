@@ -1,6 +1,7 @@
-import nicpic from "../assets/nic-pic-t.png";
+import nicpic from "../assets/nic-pic-t.webp";
 import CryoButton from "./CryoButton";
 import { Mail, ArrowRight } from "lucide-react";
+import StatusIndicator from "./StatusIndicator";
 import { motion, useReducedMotion } from "motion/react";
 import Typewriter from "./Typewriter";
 
@@ -38,11 +39,10 @@ function Hero({ isUnlocking }) {
             ease: "easeOut",
           }}
         >
-          <span className="hero__status-dot text-glow" />
-
-          <span className="font-display text-xs tracking-[0.3em] text-glacial">
-            SYSTEM ONLINE
-          </span>
+          <StatusIndicator
+            label="SYSTEM ONLINE"
+            className="font-display text-xs tracking-[0.3em] text-cryo text-glow"
+          />
         </motion.div>
 
         <h1 className="font-display text-4xl lg:text-6xl leading-tight">

@@ -573,7 +573,8 @@ html {
 }
 
 @keyframes cryo-core-pulse {
-  0%, 100% {
+  0%,
+  100% {
     filter: drop-shadow(0 0 4px rgba(0, 217, 255, 0.4));
   }
 
@@ -656,7 +657,6 @@ html {
 }
 
 .glow-card:hover {
-  cursor: pointer;
   box-shadow:
     0 0 25px rgba(0, 217, 255, 0.6),
     0 0 50px rgba(0, 217, 255, 0.2),
@@ -755,15 +755,9 @@ html {
   border-color: var(--card-glow);
 
   box-shadow:
-    0 0 15px color-mix(
-      in srgb, var(--card-glow) 40%, transparent
-    ),
-    0 0 30px color-mix(
-      in srgb, var(--card-glow) 15%, transparent
-    ),
-    inset 0 0 12px color-mix(
-      in srgb, var(--card-glow) 15%, transparent
-    );
+    0 0 15px color-mix(in srgb, var(--card-glow) 40%, transparent),
+    0 0 30px color-mix(in srgb, var(--card-glow) 15%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--card-glow) 15%, transparent);
 }
 
 .glow-card--compact .corner {

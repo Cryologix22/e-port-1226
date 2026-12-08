@@ -3,7 +3,8 @@ import { motion, useMotionValue, useTransform, useSpring } from "motion/react";
 function GlowCard({ children,
   color = "#00d9ff",
   className = "",
-  compact = false, }) {
+  compact = false,
+interactive = true, }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [12, -12]));
@@ -24,17 +25,21 @@ function GlowCard({ children,
 
   return (
     <motion.div
-      className={`glow-card ${compact ? "glow-card--compact" : ""} ${className}`}
-  onMouseMove={handleMouseMove}
-  onMouseLeave={handleMouseLeave}
+      className={`glow-card
+  ${compact ? "glow-card--compact" : ""}
+  ${interactive ? "cursor-pointer" : "cursor-auto"}
+  ${className}
+`}
+  onMouseMove={interactive ? handleMouseMove : undefined}
+onMouseLeave={interactive ? handleMouseLeave : undefined}
   style={{
-    rotateX,
-    rotateY,
-    transformPerspective: 800,
-    "--card-glow": color,
-  }}
-      whileHover={{ y: -4, scale: 1.02 }}
-      whileTap={compact ? { y: -10, scale: 1.05 } : undefined}
+  rotateX: interactive ? rotateX : 0,
+  rotateY: interactive ? rotateY : 0,
+  transformPerspective: 800,
+  "--card-glow": color,
+}}
+      whileHover={interactive ? { y: -4, scale: 1.02 } : undefined}
+whileTap={interactive ? { y: -10, scale: 1.05 } : undefined}
       transition={{
         type: "spring",
         stiffness: 400,

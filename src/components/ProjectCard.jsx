@@ -3,6 +3,33 @@ import CryoButton from "./CryoButton";
 import ProjectTech from "./ProjectTech";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import { motion } from "motion/react";
+
+const projectVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const panelVariants = {
+  hidden: (direction) => ({
+    opacity: 0,
+    x: direction * 60,
+    y: 20,
+  }),
+  visible: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: "easeOut",
+    },
+  },
+};
 
 function ProjectCard({ project, index }) {
   const {
@@ -19,12 +46,19 @@ function ProjectCard({ project, index }) {
   const isReversed = index % 2 !== 0;
 
   return (
-    <article
+    <motion.article
+      variants={projectVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
       className="grid grid-cols-1 lg:grid-cols-2
                  gap-10 lg:gap-16 items-center"
     >
-      {/* Project Preview */}
-      <div className={isReversed ? "lg:order-2" : ""}>
+      <motion.div
+        variants={panelVariants}
+        custom={isReversed ? 1 : -1}
+        className={isReversed ? "lg:order-2" : ""}
+      >
         <GlowCard className="w-full">
           <div
             className="relative aspect-video w-full
@@ -36,6 +70,7 @@ function ProjectCard({ project, index }) {
                 src={image}
                 alt={`${name} application preview`}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             ) : (
@@ -49,13 +84,11 @@ function ProjectCard({ project, index }) {
             )}
           </div>
         </GlowCard>
-      </div>
-
-      {/* Project Information */}
-      <div
-        className={`flex flex-col gap-5 ${
-          isReversed ? "lg:order-1" : ""
-        }`}
+      </motion.div>
+      <motion.div
+        variants={panelVariants}
+        custom={isReversed ? -1 : 1}
+        className={`flex flex-col gap-5 ${isReversed ? "lg:order-1" : ""}`}
       >
         <span
           className="font-display text-xs tracking-widest
@@ -63,30 +96,21 @@ function ProjectCard({ project, index }) {
         >
           PROJECT_{id}
         </span>
-
-        <h3 className="font-display text-3xl md:text-4xl">
-          {name}
-        </h3>
-
+        <h3 className="font-display text-3xl md:text-4xl">{name}</h3>
         <span
           className="font-body text-sm uppercase
                      tracking-widest text-cyan-300"
         >
           {category}
         </span>
-
         <p className="font-body leading-relaxed text-slate-300">
           {description}
         </p>
-
-        {/* Technology Badges */}
         <div className="flex flex-wrap gap-2">
           {technologies.map((tech) => (
             <ProjectTech key={tech} name={tech} />
           ))}
         </div>
-
-        {/* Project CTAs */}
         <div className="flex flex-wrap gap-4 pt-3">
           {liveUrl && (
             <CryoButton
@@ -99,7 +123,6 @@ function ProjectCard({ project, index }) {
               Live Demo
             </CryoButton>
           )}
-
           {githubUrl && (
             <CryoButton
               href={githubUrl}
@@ -112,8 +135,8 @@ function ProjectCard({ project, index }) {
             </CryoButton>
           )}
         </div>
-      </div>
-    </article>
+      </motion.div>
+    </motion.article>
   );
 }
 
